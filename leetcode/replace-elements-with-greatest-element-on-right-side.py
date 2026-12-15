@@ -1,11 +1,13 @@
 class Solution:
     def replaceElements(self, arr: List[int]) -> List[int]:
-        # Base Case: last element is -1
-        rightMax = -1
+        n = len(arr)
+        ans = [0] * n          # a separate list for the answers, same length as arr
+        rightMax = -1          # greatest value to the right; nothing is right of the last element
 
-        # Iterate through array in reverse order
-        for i in range(len(arr) - 1, -1, -1):
-            newMax = max(rightMax, arr[i])
-            arr[i] = rightMax
-            rightMax = newMax
-        return arr
+        # Walk from the last index down to 0.
+        # range(n - 1, -1, -1): start at n - 1, step -1, stop BEFORE -1 (so 0 is included)
+        for i in range(n - 1, -1, -1):
+            ans[i] = rightMax                  # answer for i = the max of everything to its right
+            rightMax = max(arr[i], rightMax)   # include arr[i] for the elements further left
+
+        return ans
